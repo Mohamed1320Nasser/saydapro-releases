@@ -126,7 +126,7 @@ jobs:
         env:
           PHARMACORE_SKIP_SETUP_WIZARD: '1'
         run: |
-          $app = Start-Process "$env:INSTALL_DIR\PharmaCore ERP.exe" -PassThru
+          $app = Start-Process "$env:INSTALL_DIR\SaydaPro.exe" -PassThru
           $ok = $false
           for ($i = 0; $i -lt 60 -and -not $ok; $i++) {
             Start-Sleep 2
@@ -137,10 +137,10 @@ jobs:
               Where-Object { $_.FullName -match "pharmacore" } | ForEach-Object { "--- $($_.Name)"; Get-Content $_.FullName -Tail 40 }
             throw "The installed app did not start its engine"
           }
-          Get-Process | Where-Object { $_.ProcessName -like "PharmaCore*" } | ForEach-Object { $_.Kill() }
+          Get-Process | Where-Object { $_.ProcessName -like "SaydaPro*" } | ForEach-Object { $_.Kill() }
       - name: Uninstall keeps the pharmacy's data
         run: |
-          $data = "$env:APPDATA\PharmaCore ERP"
+          $data = "$env:APPDATA\SaydaPro"
           if (-not (Test-Path $data)) { throw "The data folder was never created" }
           $u = Get-ChildItem $env:INSTALL_DIR -Filter "Uninstall*.exe" | Select-Object -First 1
           Start-Process $u.FullName -ArgumentList "/S" -Wait
