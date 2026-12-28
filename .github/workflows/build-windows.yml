@@ -33,7 +33,7 @@ jobs:
 
       - uses: actions/checkout@v4
         with:
-          repository: Mohamed1320Nasser/PharmaCore
+          repository: Mohamed1320Nasser/SaydaPro
           ref: ${{ inputs.ref }}
           ssh-key: ${{ secrets.SOURCE_DEPLOY_KEY }}
           persist-credentials: false
